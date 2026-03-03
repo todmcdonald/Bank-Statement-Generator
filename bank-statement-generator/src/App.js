@@ -1304,12 +1304,21 @@ const BankStatementGenerator = () => {
         <div>
           <div className="mb-4 flex justify-between">
             <h2 className="text-xl font-semibold">Generated Statements</h2>
-            <button 
-              onClick={() => setStatements(null)}
-              className="py-2 px-4 bg-gray-200 rounded hover:bg-gray-300"
-            >
-              Back to Config
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={generatePDF}
+                disabled={isExporting}
+                className="py-2 px-4 bg-green-600 text-white rounded hover:bg-green-700 disabled:bg-green-300"
+              >
+                {isExporting ? 'Exporting...' : 'Export PDF'}
+              </button>
+              <button
+                onClick={() => setStatements(null)}
+                className="py-2 px-4 bg-gray-200 rounded hover:bg-gray-300"
+              >
+                Back to Config
+              </button>
+            </div>
           </div>
           
           <div className="bg-white rounded-lg shadow mb-6">
@@ -1386,7 +1395,7 @@ const BankStatementGenerator = () => {
              statements[activeAccount].statements.length > 0 && 
              activeMonth >= 0 && 
              activeMonth < statements[activeAccount].statements.length && (
-              <div className="p-6">
+              <div className="p-6" ref={statementRef}>
                 <div className="flex justify-between items-start mb-6">
                   <div>
                     <h3 className="text-xl font-bold">{statements[activeAccount].bankName}</h3>
